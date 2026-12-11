@@ -8,6 +8,8 @@ An Android utility: **when an external monitor is attached over Type-C, CastDim 
 
 Targets Android 8.0 (API 26) and later, `targetSdkVersion` 32 (Android 12L); every interface used is available at API 26. Android 13 and later is untested — stricter rules for notification permission and foreground service types can change behaviour.
 
+The interface follows the system language: Chinese for Chinese locales, English for everything else. The app name is localised the same way — "投屏省电" in Chinese, `CastDim` elsewhere. Only Simplified Chinese is provided, so Traditional Chinese locales also get Simplified.
+
 ## Why it exists
 
 Driving a monitor through a Type-C to HDMI adapter turns the tablet into a second screen, but the tablet's own panel keeps its backlight on and keeps drawing power. Locking the device is not a substitute: with mirrored output the external display goes dark as well. What is needed is something that touches only the local backlight and leaves the external output alone.
@@ -56,7 +58,7 @@ The script looks for a usable JDK in `CASTDIM_JAVA_HOME`, then `JAVA_HOME`, then
 CASTDIM_JAVA_HOME=/path/to/jdk17 python build.py
 ```
 
-Required SDK packages are downloaded and checksum-verified into the project-local `.tools/` (not committed). The script then compiles, packages, signs and writes `output/CastDim-1.0.0-debug.apk`.
+Required SDK packages are downloaded and checksum-verified into the project-local `.tools/` (not committed). The script then compiles, packages, signs and writes `output/CastDim-1.1.0-debug.apk`.
 
 The signing keystore is generated into `.signing/` on first build and is not committed. **A different keystore means a different signature: uninstall the previous build before installing the new one.**
 

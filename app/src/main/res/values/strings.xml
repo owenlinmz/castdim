@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default resources: English. Chinese lives in values-zh, so every non-Chinese locale falls back here. -->
+<resources>
+    <string name="app_name">CastDim</string>
+    <string name="brand_version">CAST DIM  /  1.1</string>
+
+    <string name="tagline">Your monitor stays on. The tablet dims itself.</string>
+    <string name="section_status">Status</string>
+    <string name="state_waiting">Not started</string>
+    <string name="state_need_permission">Permission required</string>
+    <string name="status_not_running">Monitoring is not running</string>
+    <string name="status_checking">Checking connection…</string>
+
+    <string name="btn_grant">① Allow writing system settings</string>
+    <string name="btn_start">② Start monitoring</string>
+    <string name="btn_start_running">Resume / re-check display</string>
+    <string name="btn_pause">Restore brightness and pause</string>
+    <string name="btn_stop">Stop monitoring and restore brightness</string>
+
+    <string name="toast_need_permission">Allow this app to change system settings first</string>
+    <string name="toast_restored">Brightness restored</string>
+    <string name="toast_grant_again">Grant the write-settings permission again first</string>
+    <string name="toast_stopped">Stopped; original brightness restored</string>
+    <string name="toast_stop_failed">Restore failed; grant the permission again, then tap this button</string>
+
+    <string name="section_options">Options</string>
+    <string name="option_boot">Restart monitoring after boot</string>
+    <string name="option_boot_hint">Only applies if monitoring was already on. Some vendors restrict auto-start; allow background activity for this app.</string>
+    <string name="option_compat">External display compatibility mode</string>
+    <string name="option_compat_hint">Enable only if wired projection is not detected. It also matches other presentation displays, which may include wireless ones.</string>
+    <string name="btn_app_settings">Open system settings for this app</string>
+
+    <string name="section_notes">Notes</string>
+    <string name="notes_body">Attach an external display: the current brightness and the auto-brightness state are saved, then brightness goes to the supported minimum.\nDetach the display: both are restored. Pause applies to the current connection only; plugging in again dims again.\n\nMinimum brightness is not display-off. This app does not lock the screen and does not paint a black overlay. If auto-brightness was on, the system re-adjusts by ambient light after restoring.\n\nAllow background activity in the app-launch manager of your device vendor and keep the notification. A force-stop or a system kill can prevent a timely restore; reopening the app attempts recovery. Stop monitoring and restore brightness before uninstalling.</string>
+
+    <string name="section_diagnostics">Display diagnostics</string>
+    <string name="diagnostics_hint">If the tablet does not dim on plug-in, keep the monitor connected, refresh, and send the diagnostics to the developer.</string>
+    <string name="btn_refresh">Refresh diagnostics</string>
+    <string name="btn_share">Share diagnostics</string>
+    <string name="share_title">Share diagnostics</string>
+    <string name="diagnostics_device">Device: %1$s / API %2$d</string>
+    <string name="diagnostics_hdmi">HDMI broadcast: %1$s</string>
+    <string name="hdmi_connected">connected</string>
+    <string name="hdmi_not_reported">not reported</string>
+    <string name="hdmi_not_running">monitoring not running</string>
+    <string name="footer">Runs locally · no network · no ads · no root</string>
+
+    <string name="detail_permission_ok">Write-settings permission granted</string>
+    <string name="detail_permission_missing">Tap the first button below to grant it</string>
+    <string name="detail_snapshot_saved">Original brightness saved, pending restore</string>
+    <string name="detail_no_change">Brightness untouched / already restored</string>
+
+    <string name="status_permission">Write-settings permission missing; open the app to grant it</string>
+    <string name="status_restore_incomplete">Restore incomplete; open the app and retry</string>
+    <string name="status_failed">Dimming failed and was rolled back; tap Resume to retry</string>
+    <string name="status_paused">Paused; brightness restored</string>
+    <string name="status_listening">Monitoring · waiting for a wired display</string>
+    <string name="status_dimmed">Projecting · tablet at minimum brightness</string>
+    <string name="status_failed_incomplete">Dimming failed and restore is incomplete; open the app</string>
+
+    <string name="notification_channel">Projection monitor</string>
+    <string name="notification_channel_desc">Dims the tablet when an external display is attached and restores on disconnect. Does not lock the screen or affect the external output.</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_pause">Restore &amp; pause</string>
+    <string name="action_stop">Stop &amp; restore</string>
+
+    <string name="error_brightness">Failed to set brightness: %1$s</string>
+    <string name="error_restore">Restore failed: %1$s</string>
+    <string name="error_service_start">The system refused to start the service: %1$s</string>
+    <string name="error_no_settings_page">That settings page is unavailable; open system settings manually</string>
+    <string name="error_boot_blocked">Auto-start was blocked; open the app and start monitoring again</string>
+</resources>

@@ -31,7 +31,8 @@ final class BrightnessState {
             if (value) p.edit().putBoolean("dim_applied", true).commit();
             return value;
         } catch (RuntimeException | Settings.SettingNotFoundException e) {
-            p.edit().putString("error", "亮度设置失败：" + e.getClass().getSimpleName()).apply();
+            p.edit().putString("error",
+                    c.getString(R.string.error_brightness, e.getClass().getSimpleName())).apply();
             return false;
         }
     }
@@ -49,7 +50,8 @@ final class BrightnessState {
             if (value && mode) return p.edit().remove("snapshot").remove("dim_applied")
                     .remove("original_value").remove("original_mode").commit();
         } catch (RuntimeException e) {
-            p.edit().putString("error", "恢复失败：" + e.getClass().getSimpleName()).apply();
+            p.edit().putString("error",
+                    c.getString(R.string.error_restore, e.getClass().getSimpleName())).apply();
         }
         return false;
     }

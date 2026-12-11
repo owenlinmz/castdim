@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <application android:label="投屏省电" android:icon="@drawable/ic_cast" android:theme="@style/AppTheme"
+    <application android:label="@string/app_name" android:icon="@drawable/ic_cast" android:theme="@style/AppTheme"
         android:allowBackup="false" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

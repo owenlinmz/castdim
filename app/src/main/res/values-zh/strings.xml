@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 中文文案。系统语言为 zh 时使用；其余语言回落到 values/ 的英文。 -->
+<resources>
+    <string name="app_name">投屏省电</string>
+
+    <string name="tagline">大屏照常使用，平板自动调暗。</string>
+    <string name="section_status">连接状态</string>
+    <string name="state_waiting">等待开启</string>
+    <string name="state_need_permission">需要设置权限</string>
+    <string name="status_not_running">监听未运行</string>
+    <string name="status_checking">正在检查连接…</string>
+
+    <string name="btn_grant">① 授权修改系统设置</string>
+    <string name="btn_start">② 开启自动监听</string>
+    <string name="btn_start_running">继续 / 重新检查外屏</string>
+    <string name="btn_pause">恢复亮度并暂停本次投屏</string>
+    <string name="btn_stop">停止监听并恢复亮度</string>
+
+    <string name="toast_need_permission">请先允许本应用修改系统设置</string>
+    <string name="toast_restored">亮度已恢复</string>
+    <string name="toast_grant_again">请先重新授予修改系统设置权限</string>
+    <string name="toast_stopped">已停止，原亮度已恢复</string>
+    <string name="toast_stop_failed">恢复失败，请重新授权后再点此按钮</string>
+
+    <string name="section_options">运行设置</string>
+    <string name="option_boot">开机后尝试恢复监听</string>
+    <string name="option_boot_hint">仅在你开启过监听后生效。华为系统可能限制自启动，需要允许应用后台活动。</string>
+    <string name="option_compat">外屏识别兼容模式</string>
+    <string name="option_compat_hint">有线投屏未识别时再开启：会同时识别其他演示外屏，可能包含无线投屏。</string>
+    <string name="btn_app_settings">打开本应用系统设置</string>
+
+    <string name="section_notes">使用须知</string>
+    <string name="notes_body">接入外屏：保存原亮度与自动亮度状态，再调至最低。\n断开外屏：自动恢复。暂停仅针对本次连接，拔线后重新接入会继续自动调暗。\n\n最低亮度不等于熄屏；不会锁屏，也不会覆盖黑色画面。若原来开启自动亮度，恢复后由系统按环境光重新调节。\n\n请在华为应用启动管理中允许后台活动，并保留通知。强行停止或系统杀进程后，无法保证及时恢复；重新打开应用可恢复。卸载前请先停止监听并恢复亮度。</string>
+
+    <string name="section_diagnostics">显示器诊断</string>
+    <string name="diagnostics_hint">若插线后没有自动调暗，接着显示器刷新，并把诊断信息发给开发者。</string>
+    <string name="btn_refresh">刷新诊断</string>
+    <string name="btn_share">分享诊断信息</string>
+    <string name="share_title">分享诊断</string>
+    <string name="diagnostics_device">设备：%1$s / API %2$d</string>
+    <string name="diagnostics_hdmi">HDMI 连接广播：%1$s</string>
+    <string name="hdmi_connected">已连接</string>
+    <string name="hdmi_not_reported">未报告连接</string>
+    <string name="hdmi_not_running">监听未启动</string>
+    <string name="footer">本地运行 · 不联网 · 无广告 · 无 Root</string>
+
+    <string name="detail_permission_ok">系统设置权限已允许</string>
+    <string name="detail_permission_missing">请点击下方第一个按钮完成授权</string>
+    <string name="detail_snapshot_saved">已保存原始亮度，待恢复</string>
+    <string name="detail_no_change">未修改亮度 / 已完成恢复</string>
+
+    <string name="status_permission">缺少修改系统设置权限，请打开应用授权</string>
+    <string name="status_restore_incomplete">恢复未完成，请打开应用重试</string>
+    <string name="status_failed">调暗失败，已尝试恢复；点继续重试</string>
+    <string name="status_paused">已暂停，亮度已恢复</string>
+    <string name="status_listening">监听中 · 等待有线外接屏</string>
+    <string name="status_dimmed">投屏中 · 平板已调至最低亮度</string>
+    <string name="status_failed_incomplete">调暗失败且恢复未完成，请打开应用</string>
+
+    <string name="notification_channel">投屏连接监听</string>
+    <string name="notification_channel_desc">接入外屏时调暗平板，断开后恢复；不锁屏、不影响外屏画面。</string>
+    <string name="action_resume">继续</string>
+    <string name="action_pause">恢复并暂停</string>
+    <string name="action_stop">停止并恢复</string>
+
+    <string name="error_brightness">亮度设置失败：%1$s</string>
+    <string name="error_restore">恢复失败：%1$s</string>
+    <string name="error_service_start">系统不允许启动服务：%1$s</string>
+    <string name="error_no_settings_page">系统未提供此入口，请手动前往系统设置</string>
+    <string name="error_boot_blocked">系统限制了自启动，请打开应用重新开启监听</string>
+</resources>

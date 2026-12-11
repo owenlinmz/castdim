@@ -102,7 +102,7 @@ def main():
     run(bt / "aapt2.exe", "compile", "--dir", ROOT / "app/src/main/res", "-o", BUILD / "resources.zip")
     run(bt / "aapt2.exe", "link", "-o", BUILD / "resources.apk", "-I", sdk,
         "--manifest", ROOT / "app/src/main/AndroidManifest.xml", "--java", BUILD / "generated",
-        "--min-sdk-version", "26", "--target-sdk-version", "32", "--version-code", "1", "--version-name", "1.0.0",
+        "--min-sdk-version", "26", "--target-sdk-version", "32", "--version-code", "2", "--version-name", "1.1.0",
         BUILD / "resources.zip")
     sources = sorted((ROOT / "app/src/main/java").rglob("*.java")) + sorted((BUILD / "generated").rglob("*.java"))
     run(javac, "-encoding", "UTF-8", "-source", "8", "-target", "8", "-Xlint:deprecation",
@@ -124,7 +124,7 @@ def main():
         run(keytool, "-genkeypair", "-keystore", key, "-storepass", "android",
             "-alias", "androiddebugkey", "-keypass", "android", "-keyalg", "RSA", "-keysize", "2048",
             "-validity", "10000", "-dname", "CN=CastDim local debug,O=Local development,C=CN")
-    apk = OUTPUT / "CastDim-1.0.0-debug.apk"
+    apk = OUTPUT / "CastDim-1.1.0-debug.apk"
     run(java, "-jar", bt / "lib/apksigner.jar", "sign", "--ks", key, "--ks-key-alias", "androiddebugkey",
         "--ks-pass", "pass:android", "--key-pass", "pass:android", "--out", apk, BUILD / "aligned.apk")
     run(java, "-jar", bt / "lib/apksigner.jar", "verify", "--verbose", "--print-certs", apk)

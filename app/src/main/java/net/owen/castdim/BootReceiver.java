@@ -17,7 +17,8 @@ public final class BootReceiver extends BroadcastReceiver {
             try {
                 context.startForegroundService(new Intent(context, DimService.class));
             } catch (RuntimeException e) {
-                BrightnessState.prefs(context).edit().putString("error", "系统限制了自启动，请打开应用重新开启监听").apply();
+                BrightnessState.prefs(context).edit()
+                        .putString("error", context.getString(R.string.error_boot_blocked)).apply();
             }
         }
     }

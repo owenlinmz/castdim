@@ -1,4 +1,5 @@
 // CastDim: local settings and recovery UI, implemented with platform widgets only.
+// All user-visible text comes from resources: values/ is English, values-zh is Chinese.
 package net.owen.castdim;
 
 import android.app.Activity;
@@ -9,6 +10,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
@@ -38,48 +40,49 @@ public final class MainActivity extends Activity implements SharedPreferences.On
         scroll.addView(root);
         setContentView(scroll);
 
-        label(root, "CAST DIM  /  1.0", 12, GREEN, false);
-        label(root, "投屏省电", 32, INK, true);
-        label(root, "大屏照常使用，平板自动调暗。", 16, SUB, false);
+        label(root, getString(R.string.brand_version), 12, GREEN, false);
+        label(root, getString(R.string.app_name), 32, INK, true);
+        label(root, getString(R.string.tagline), 16, SUB, false);
         gap(root, 24);
         LinearLayout card = card(root);
-        label(card, "连接状态", 12, SUB, false);
-        state = label(card, "等待开启", 21, INK, true);
+        label(card, getString(R.string.section_status), 12, SUB, false);
+        state = label(card, getString(R.string.state_waiting), 21, INK, true);
         detail = label(card, "", 14, SUB, false);
         gap(root, 16);
 
-        button(root, "① 授权修改系统设置", false, () -> {
+        button(root, getString(R.string.btn_grant), false, () -> {
             Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
                     Uri.parse("package:" + getPackageName()));
             launch(intent);
         });
-        start = button(root, "② 开启自动监听", true, () -> {
+        start = button(root, getString(R.string.btn_start), true, () -> {
             if (!Settings.System.canWrite(this)) {
-                toast("请先允许本应用修改系统设置");
+                toast(getString(R.string.toast_need_permission));
                 return;
             }
             BrightnessState.prefs(this).edit().putBoolean("enabled", true).putBoolean("paused", false)
                     .remove("error").commit();
             sendService(DimService.RESUME);
         });
-        button(root, "恢复亮度并暂停本次投屏", false, () -> {
+        button(root, getString(R.string.btn_pause), false, () -> {
             if (DimService.running) sendService(DimService.PAUSE);
-            else toast(BrightnessState.restore(this) ? "亮度已恢复" : "请先重新授予修改系统设置权限");
+            else toast(BrightnessState.restore(this)
+                    ? getString(R.string.toast_restored) : getString(R.string.toast_grant_again));
             refresh();
         });
-        button(root, "停止监听并恢复亮度", false, () -> {
+        button(root, getString(R.string.btn_stop), false, () -> {
             BrightnessState.prefs(this).edit().putBoolean("enabled", false).putBoolean("paused", false).commit();
             stopService(new Intent(this, DimService.class));
             boolean ok = BrightnessState.restore(this);
-            toast(ok ? "已停止，原亮度已恢复" : "恢复失败，请重新授权后再点此按钮");
+            toast(ok ? getString(R.string.toast_stopped) : getString(R.string.toast_stop_failed));
             refresh();
         });
 
         gap(root, 20);
         LinearLayout options = card(root);
-        label(options, "运行设置", 17, INK, true);
+        label(options, getString(R.string.section_options), 17, INK, true);
         Switch boot = new Switch(this);
-        boot.setText("开机后尝试恢复监听");
+        boot.setText(getString(R.string.option_boot));
         boot.setTextColor(INK);
         boot.setTextSize(15);
         boot.setPadding(0, dp(12), 0, dp(12));
@@ -87,10 +90,10 @@ public final class MainActivity extends Activity implements SharedPreferences.On
         options.addView(boot);
         boot.setOnCheckedChangeListener((view, checked) ->
                 BrightnessState.prefs(this).edit().putBoolean("boot", checked).apply());
-        label(options, "仅在你开启过监听后生效。华为系统可能限制自启动，需要允许应用后台活动。", 13, SUB, false);
+        label(options, getString(R.string.option_boot_hint), 13, SUB, false);
         gap(options, 12);
         Switch compatibility = new Switch(this);
-        compatibility.setText("外屏识别兼容模式");
+        compatibility.setText(getString(R.string.option_compat));
         compatibility.setTextColor(INK);
         compatibility.setTextSize(15);
         compatibility.setChecked(BrightnessState.prefs(this).getBoolean("compatibility", false));
@@ -99,30 +102,31 @@ public final class MainActivity extends Activity implements SharedPreferences.On
             BrightnessState.prefs(this).edit().putBoolean("compatibility", checked).apply();
             if (DimService.running) sendService("net.owen.castdim.REFRESH");
         });
-        label(options, "有线投屏未识别时再开启：会同时识别其他演示外屏，可能包含无线投屏。", 13, SUB, false);
-        button(options, "打开本应用系统设置", false,
+        label(options, getString(R.string.option_compat_hint), 13, SUB, false);
+        button(options, getString(R.string.btn_app_settings), false,
                 () -> launch(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.parse("package:" + getPackageName()))));
 
         gap(root, 20);
         LinearLayout notes = card(root);
-        label(notes, "使用须知", 17, INK, true);
-        label(notes, "接入外屏：保存原亮度与自动亮度状态，再调至最低。\n断开外屏：自动恢复。暂停仅针对本次连接，拔线后重新接入会继续自动调暗。\n\n最低亮度不等于熄屏；不会锁屏，也不会覆盖黑色画面。若原来开启自动亮度，恢复后由系统按环境光重新调节。\n\n请在华为应用启动管理中允许后台活动，并保留通知。强行停止或系统杀进程后，无法保证及时恢复；重新打开应用可恢复。卸载前请先停止监听并恢复亮度。", 14, SUB, false);
+        label(notes, getString(R.string.section_notes), 17, INK, true);
+        label(notes, getString(R.string.notes_body), 14, SUB, false);
+
         gap(root, 20);
         LinearLayout debug = card(root);
-        label(debug, "显示器诊断", 17, INK, true);
-        label(debug, "若插线后没有自动调暗，接着显示器刷新，并把诊断信息发给开发者。", 13, SUB, false);
+        label(debug, getString(R.string.section_diagnostics), 17, INK, true);
+        label(debug, getString(R.string.diagnostics_hint), 13, SUB, false);
         diagnostic = label(debug, "", 12, SUB, false);
         diagnostic.setTextIsSelectable(true);
-        button(debug, "刷新诊断", false, this::refresh);
-        button(debug, "分享诊断信息", false, () -> {
+        button(debug, getString(R.string.btn_refresh), false, this::refresh);
+        button(debug, getString(R.string.btn_share), false, () -> {
             Intent intent = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_TEXT, "投屏省电 1.0\n" + android.os.Build.MANUFACTURER + " "
-                            + android.os.Build.MODEL + " / API " + android.os.Build.VERSION.SDK_INT
+                    .putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name) + "\n"
+                            + Build.MANUFACTURER + " " + Build.MODEL + " / API " + Build.VERSION.SDK_INT
                             + "\n" + state.getText() + "\n" + diagnostic.getText());
-            launch(Intent.createChooser(intent, "分享诊断"));
+            launch(Intent.createChooser(intent, getString(R.string.share_title)));
         });
-        label(root, "本地运行 · 不联网 · 无广告 · 无 Root", 12, SUB, false);
+        label(root, getString(R.string.footer), 12, SUB, false);
     }
 
     @Override protected void onResume() {
@@ -146,28 +150,40 @@ public final class MainActivity extends Activity implements SharedPreferences.On
         updating = true;
         SharedPreferences p = BrightnessState.prefs(this);
         boolean permission = Settings.System.canWrite(this);
-        state.setText(!permission ? "需要设置权限" : DimService.running
-                ? p.getString("status", "正在检查连接…") : "监听未运行");
+        // The service stores a status code, not a sentence, so switching the system
+        // language re-renders it in the new locale instead of showing stale text.
+        state.setText(!permission ? getString(R.string.state_need_permission) : DimService.running
+                ? DimService.statusText(this, p.getString("status", DimService.STATUS_CHECKING))
+                : getString(R.string.status_not_running));
         String error = p.getString("error", "");
-        detail.setText((permission ? "系统设置权限已允许" : "请点击下方第一个按钮完成授权")
-                + (BrightnessState.active(this) ? "\n已保存原始亮度，待恢复" : "\n未修改亮度 / 已完成恢复")
+        detail.setText((permission ? getString(R.string.detail_permission_ok)
+                : getString(R.string.detail_permission_missing))
+                + (BrightnessState.active(this) ? "\n" + getString(R.string.detail_snapshot_saved)
+                : "\n" + getString(R.string.detail_no_change))
                 + (error.isEmpty() ? "" : "\n" + error));
-        start.setText(DimService.running ? "继续 / 重新检查外屏" : "② 开启自动监听");
-        diagnostic.setText("设备：" + android.os.Build.MODEL + " / API " + android.os.Build.VERSION.SDK_INT
-                + "\nHDMI 连接广播：" + (DimService.running ? (p.getBoolean("hdmi", false) ? "已连接" : "未报告连接") : "监听未启动")
+        start.setText(DimService.running ? getString(R.string.btn_start_running) : getString(R.string.btn_start));
+        diagnostic.setText(getString(R.string.diagnostics_device,
+                Build.MODEL, Build.VERSION.SDK_INT)
+                + "\n" + getString(R.string.diagnostics_hdmi,
+                        DimService.running
+                                ? getString(p.getBoolean("hdmi", false)
+                                        ? R.string.hdmi_connected : R.string.hdmi_not_reported)
+                                : getString(R.string.hdmi_not_running))
                 + "\n\n" + DisplayProbe.diagnostics(this));
         updating = false;
     }
 
     private void sendService(String action) {
         try { startForegroundService(new Intent(this, DimService.class).setAction(action)); }
-        catch (RuntimeException e) { toast("系统不允许启动服务：" + e.getClass().getSimpleName()); }
+        catch (RuntimeException e) {
+            toast(getString(R.string.error_service_start, e.getClass().getSimpleName()));
+        }
         refresh();
     }
 
     private void launch(Intent intent) {
         try { startActivity(intent); }
-        catch (ActivityNotFoundException e) { toast("系统未提供此入口，请手动前往系统设置"); }
+        catch (ActivityNotFoundException e) { toast(getString(R.string.error_no_settings_page)); }
     }
 
     private TextView label(LinearLayout parent, String text, int size, int color, boolean bold) {
