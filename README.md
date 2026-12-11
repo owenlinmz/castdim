@@ -1,5 +1,7 @@
 # CastDim · 投屏省电
 
+[English](README.en.md)
+
 Android 小工具：**插入 Type-C 外接显示器时，把平板调到系统最低亮度；断开投屏后恢复原亮度和原来的自动亮度状态。**
 
 支持 **Android 8.0（API 26）及以上**，`targetSdkVersion` 为 32（Android 12L）。所用接口在 API 26 均已可用。Android 13 及以上未做适配验证：系统对通知权限、前台服务类型的要求更严格，行为可能不同。
